@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Vídeo Dailymotion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet"> <!-- Link do Font Awesome -->
+    <style>
+        /* RESET E STYLES BÁSICOS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        body {
+            background-color: #121212;
+            color: #fff;
+        }
+
+        /* EFEITOS NEON */
+        .neon {
+            text-shadow: 0 0 8px #39FF14, 0 0 15px #39FF14, 0 0 25px #39FF14, 0 0 50px #39FF14, 0 0 100px #39FF14, 0 0 150px #39FF14;
+            transition: text-shadow 0.3s ease;
+        }
+        .neon:hover {
+            text-shadow: 0 0 30px #00FF00, 0 0 60px #00FF00, 0 0 90px #00FF00;
+        }
+
+        /* CABEÇALHO FIXO */
+        header {
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.8);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            transition: background-color 0.3s ease;
+        }
+        .logo {
+            font-size: 2.5rem;
+            color: #39FF14;
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            font-family: 'Spectral', serif;
+        }
+        .logo:hover {
+            color: #00e600;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            font-family: 'Spectral', serif;
+        }
+        nav a:hover {
+            color: #39FF14;
+            border-bottom: 2px solid #39FF14;
+        }
+
+        /* SEÇÃO PRINCIPAL */
+        .hero {
+            text-align: center;
+            padding: 120px 20px;
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7)), url('https://via.placeholder.com/1500x800') no-repeat center center/cover;
+            color: #fff;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-family: 'Spectral', serif;
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            color: #aaa;
+            animation: fadeIn 2s ease-out;
+            font-family: 'Spectral', serif;
+        }
+
+        /* PLAYER DAILYMOTION */
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            animation: slideInUp 1s ease-out;
+        }
+        iframe {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        iframe:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 40px rgba(0, 255, 0, 0.5);
+        }
+
+        /* SEÇÃO DE BENEFÍCIOS */
+        .benefits {
+            text-align: center;
+            background-color: #1e1e1e;
+            padding: 60px 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        .benefits h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 30px;
+            font-family: 'Spectral', serif;
+        }
+        .benefit-item {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-out;
+            font-family: 'Spectral', serif;
+        }
+
+        /* SEÇÃO DE CONTATO */
+        .contact {
+            text-align: center;
+            background-color: #1e1e1e;
+            padding: 60px 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        .contact h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 30px;
+            font-family: 'Spectral', serif;
+        }
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .contact form div {
+            margin-bottom: 15px;
+        }
+        .contact form input,
+        .contact form textarea {
+            padding: 10px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            background-color: #121212;
+            color: #fff;
+            font-family: 'Spectral', serif;
+        }
+        .contact form button {
+            padding: 12px 25px;
+            background-color: #39FF14;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #121212;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .contact form button:hover {
+            background-color: #00e600;
+            transform: scale(1.1);
+        }
+        .contact p {
+            margin-top: 20px;
+            color: #aaa;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.6);
+        }
+        footer p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+        }
+        .social-icons a {
+            color: #39FF14;
+            font-size: 2rem;
+            margin: 0 15px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .social-icons a:hover {
+            transform: scale(1.2);
+            color: #00e600;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            iframe {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            iframe {
+                height: 250px;
+            }
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo neon">TechVision</div>
+        <nav>
+            <a href="#home" class="neon">Início</a>
+            <a href="#sobre" class="neon">Sobre</a>
+            <a href="#contato" class="neon">Contato</a>
+        </nav>
+    </header>
+
+    <!-- Seção Principal -->
+    <section class="hero" id="home">
+        <h1>Bem-vindo à nossa plataforma de vídeos!</h1>
+        <p>Explore vídeos exclusivos, com qualidade premium e sem interrupções.</p>
+    </section>
+
+    <!-- Player de Vídeo -->
+    <div class="video-container">
+        <iframe src="https://www.dailymotion.com/embed/video/xa58lla?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+
+    <!-- Seção de Benefícios -->
+    <section class="benefits" id="sobre">
+        <h2>Por Que Escolher Nossa Plataforma?</h2>
+        <div class="benefit-item">Conteúdo Exclusivo e Atualizado Regularmente</div>
+        <div class="benefit-item">Qualidade de Vídeo e Áudio Premium</div>
+        <div class="benefit-item">Experiência Sem Interrupções</div>
+    </section>
+
+    <!-- Seção de Contato -->
+    <section class="contact" id="contato">
+        <h2>Entre em Contato</h2>
+        <form action="enviar_formulario.php" method="POST">
+            <div>
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+            <div>
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" required></textarea>
+            </div>
+            <button type="submit" class="cta-button">Enviar</button>
+        </form>
+        <p>Ou entre em contato diretamente pelo e-mail: <a href="mailto:contato@techvision.com" class="neon">contato@techvision.com</a></p>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 TechVision - Todos os direitos reservados</p>
+        <div class="social-icons">
+            <a href="https://facebook.com" class="neon" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" class="neon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" class="neon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://github.com" class="neon" aria-label="GitHub"><i class="fab fa-github"></i></a> <!-- Ícone GitHub no rodapé -->
+        </div>
+    </footer>
+
+</body>
+</html>
